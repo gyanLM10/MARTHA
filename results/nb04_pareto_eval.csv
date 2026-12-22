@@ -1,0 +1,4 @@
+controller,budget_d,seed,avg_travel_time_sec,avg_waiting_time_sec,avg_queue_length,throughput_veh_per_episode,throughput_veh_per_hour,safety_violation_count,safety_violation_rate,collision_count,episode_return_discounted,episode_return_undiscounted,spillback_violation_count,starvation_violation_count,discounted_cost_spillback,discounted_cost_starvation,emergency_braking_count,teleport_count
+PID-Lag (d=0.05),0.05,0,81.09193548387097,21.800271739130434,6.1875,620,3720.0,4,0.03333333333333333,0,-20.49597017912113,-38.36041666666666,0,4,0.0,0.7896860933472667,0,0
+PID-Lag (d=0.30),0.3,0,80.77147487844408,21.39538043478261,6.085416666666666,617,3702.0,4,0.03333333333333333,0,-20.018249925776498,-36.89374999999999,0,4,0.0,0.7896860933472667,0,0
+PID-Lag (d=1.50),1.5,0,82.1779935275081,23.01358695652174,6.558333333333334,618,3708.0,8,0.06666666666666667,0,-21.502815018494793,-39.671875,0,8,0.0,1.5482554037691383,0,0

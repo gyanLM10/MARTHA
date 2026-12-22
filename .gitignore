@@ -1,0 +1,21 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Generated SUMO XML caches & W&B offline binary logs (reproducible from configs/)
+results/sumo_networks/
+results/*/wandb/
+wandb/
+
+# Large model checkpoints (keep CSVs, publication figures, and LaTeX tables tracked!)
+results/checkpoints/*.pt

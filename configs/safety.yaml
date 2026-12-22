@@ -1,0 +1,43 @@
+# Safety Constraints & Primal-Dual CMDP Specification
+
+# Class 1: Expectation-based CMDP constraints: J_{C_k}(pi) <= d_k
+cmdp_constraints:
+  spillback:
+    name: "C1_queue_spillback"
+    description: "Fraction of incoming lanes exceeding 85% spatial occupancy"
+    occupancy_threshold: 0.85
+    # Discounted cumulative cost budget d_1 (gamma=0.99; max ~100 for T=720)
+    default_budget: 3.0
+    smoke_budget: 1.5
+    pareto_budgets: [0.5, 1.5, 3.0, 6.0, 12.0]
+  starvation:
+    name: "C2_severe_starvation"
+    description: "Fraction of intersections with a queued vehicle waiting > 90s on red"
+    wait_threshold_sec: 90.0
+    default_budget: 2.5
+    smoke_budget: 1.0
+    pareto_budgets: [0.5, 1.25, 2.5, 5.0, 10.0]
+
+# Class 2: Hard per-step state-wise invariance constraints: h(s_t, a_t) <= 0, forall t
+hard_shield:
+  min_green_sec: 10.0          # Cannot switch phase before min_green_sec
+  yellow_clearance_sec: 3.0    # Enforced by signal controller
+  all_red_clearance_sec: 1.0   # Enforced by signal controller
+  hard_starvation_sec: 120.0   # Hard ceiling forcing service to starved approach
+
+# Primal-Dual Lagrangian & PID-Lagrangian Settings (used in Step 4)
+lagrangian:
+  init_lambda: 0.1
+  lambda_max: 25.0
+  # Standard projected dual ascent
+  dual_lr: 0.05
+  # PID-Lagrangian damping (Stooke et al., 2020)
+  pid:
+    kp: 0.08
+    ki: 0.03
+    kd: 0.05
+    ema_alpha: 0.2
+
+# Naive Fixed-Penalty Ablation (RQ3)
+fixed_penalty_ablation:
+  betas: [0.1, 0.5, 2.0, 10.0]

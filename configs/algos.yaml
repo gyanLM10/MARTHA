@@ -1,0 +1,67 @@
+# Algorithm Hyperparameters & Smoke-Test Overrides
+
+common:
+  gamma: 0.99
+  gae_lambda: 0.95
+  hidden_dim: 128
+  max_grad_norm: 0.5
+  device: "auto"  # Resolves to cuda -> mps -> cpu
+
+ippo:
+  lr_actor: 5.0e-4
+  lr_critic: 1.0e-3
+  clip_eps: 0.2
+  entropy_coef: 0.02
+  value_coef: 0.5
+  ppo_epochs: 4
+  num_minibatches: 4
+  rollout_episodes_per_update: 1
+  total_updates: 30
+  parameter_sharing: true
+  smoke_total_updates: 4
+  smoke_rollout_episodes_per_update: 1
+
+mappo:
+  lr_actor: 5.0e-4
+  lr_critic: 1.0e-3
+  clip_eps: 0.2
+  entropy_coef: 0.02
+  value_coef: 0.5
+  ppo_epochs: 4
+  num_minibatches: 4
+  rollout_episodes_per_update: 1
+  total_updates: 30
+  critic_input_mode: "obs_state"  # "state_only" (MAPPO-S) | "obs_state" (MAPPO-OS)
+  parameter_sharing: true
+  smoke_total_updates: 4
+  smoke_rollout_episodes_per_update: 1
+
+safe_mappo:
+  lr_actor: 5.0e-4
+  lr_reward_critic: 1.0e-3
+  lr_cost_critic: 1.0e-3
+  clip_eps: 0.2
+  entropy_coef: 0.02
+  value_coef: 0.5
+  ppo_epochs: 4
+  num_minibatches: 4
+  rollout_episodes_per_update: 1
+  total_updates: 35
+  dual_update_mode: "pid"  # "standard" | "pid"
+  use_hard_shield: false   # true for Hybrid Shield + Lagrangian
+  smoke_total_updates: 5
+  smoke_rollout_episodes_per_update: 1
+
+qmix:
+  lr: 5.0e-4
+  buffer_episodes: 500
+  batch_episodes: 8
+  target_update_interval: 5
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_decay_episodes: 25
+  mixer_embed_dim: 32
+  hypernet_hidden_dim: 64
+  total_episodes: 35
+  smoke_total_episodes: 6
+  smoke_batch_episodes: 2

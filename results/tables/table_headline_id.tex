@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{In-Distribution (Medium Demand, 2x2 Grid) Headline Performance (Mean $\pm$ 95\% Bootstrap CI).}
+\label{tab:headline_id}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Controller & Travel Time (s) & Wait Time (s) & Avg Queue & Throughput (v/h) & Safety Viol. & Collisions & Disc. Return \\
+\midrule
+Fixed-Time & $70.50 \pm 0.48$ & $13.43 \pm 0.40$ & $2.28 \pm 0.10$ & $2473 \pm 70$ & $0.00 \pm 0.00$ & $0 \pm 0$ & $-8.94 \pm 0.46$ \\
+Max-Pressure & $65.11 \pm 0.74$ & $8.68 \pm 0.26$ & $1.35 \pm 0.07$ & $2487 \pm 70$ & $0.00 \pm 0.00$ & $0 \pm 0$ & $-5.26 \pm 0.39$ \\
+IPPO & $69.57 \pm 3.15$ & $12.59 \pm 2.36$ & $2.10 \pm 0.48$ & $2457 \pm 66$ & $0.00 \pm 0.00$ & $0 \pm 0$ & $-8.26 \pm 1.84$ \\
+MAPPO-OS & $70.21 \pm 2.10$ & $13.31 \pm 2.23$ & $2.23 \pm 0.38$ & $2446 \pm 78$ & $0.00 \pm 0.00$ & $0 \pm 0$ & $-8.27 \pm 1.28$ \\
+MAPPO-Lag (PID) & $71.05 \pm 2.54$ & $13.77 \pm 1.84$ & $2.33 \pm 0.39$ & $2465 \pm 64$ & $0.00 \pm 0.00$ & $0 \pm 0$ & $-9.10 \pm 1.48$ \\
+Hybrid Shield+PID & $70.21 \pm 1.26$ & $13.14 \pm 1.13$ & $2.20 \pm 0.20$ & $2462 \pm 70$ & $0.00 \pm 0.00$ & $0 \pm 0$ & $-8.72 \pm 0.82$ \\
+QMIX & $65.82 \pm 0.89$ & $9.42 \pm 0.36$ & $1.49 \pm 0.10$ & $2482 \pm 62$ & $0.00 \pm 0.00$ & $0 \pm 0$ & $-5.85 \pm 0.45$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

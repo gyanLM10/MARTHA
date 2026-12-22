@@ -1,0 +1,31 @@
+# Evaluation, Statistical Rigor & Logging Configuration
+
+evaluation:
+  seeds: [0, 1, 2, 3, 4]
+  smoke_seeds: [0]
+  eval_episodes_per_seed: 3
+  smoke_eval_episodes_per_seed: 1
+  bootstrap_resamples: 10000
+  ci_level: 0.95
+  significance_alpha: 0.05
+  multiple_testing_correction: "holm-bonferroni"
+
+headline_metrics:
+  - avg_travel_time_sec
+  - avg_waiting_time_sec
+  - avg_queue_length
+  - throughput_veh_per_hour
+  - safety_violation_count
+  - safety_violation_rate
+  - collision_count
+  - episode_return_discounted
+  - episode_return_undiscounted
+  - ood_degradation_pct
+
+logging:
+  results_dir: "results"
+  wandb_project: "safe-marl-traffic-control"
+  wandb_entity: null
+  wandb_mode: "offline"  # "online" | "offline" | "disabled"
+  save_csv: true
+  figure_dpi: 300

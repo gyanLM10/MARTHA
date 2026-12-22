@@ -1,0 +1,101 @@
+# Environment and Traffic Demand Configuration
+# Formulated as a C-Dec-POMDP over SUMO road networks
+
+simulation:
+  step_length: 1.0          # SUMO physics step (seconds)
+  delta_time: 5             # Control decision interval Delta_t (seconds)
+  yellow_time: 3            # Mandatory yellow clearance (seconds)
+  all_red_time: 1           # Mandatory all-red clearance (seconds)
+  min_green: 10             # Hard minimum green duration g_min (seconds)
+  max_green: 60             # Upper green duration bound (seconds)
+  episode_seconds: 900      # 15-min peak-hour episode (180 RL control steps)
+  smoke_episode_seconds: 600 # Fast 10-minute smoke-test horizon
+  use_libsumo: true         # Use LIBSUMO_AS_TRACI=1 for headless speed
+  gui: false                # Toggle SUMO GUI (forces TraCI)
+  collision_action: "warn"  # Scientifically honest collision telemetry
+  time_to_teleport: 300     # High threshold; teleports are explicitly logged
+
+driver_model:
+  car_follow_model: "Krauss"
+  sigma: 0.5                # Realistic driver imperfection (Dawdling)
+  tau: 1.0                  # Desired minimum time headway (s)
+  accel: 2.6                # Max acceleration (m/s^2)
+  decel: 4.5                # Comfortable deceleration (m/s^2)
+  emergency_decel: 9.0      # Emergency braking deceleration (m/s^2)
+  length: 5.0               # Vehicle length (m)
+  min_gap: 2.5              # Minimum bumper-to-bumper gap (m)
+  max_speed: 13.89          # 50 km/h urban arterial limit (m/s)
+
+observation:
+  include_neighbor_pressure: false  # Ablation toggle for 1-hop neighbour pressure
+  queue_norm_cap: 20.0              # Normalisation divisor for lane queue counts
+  wait_norm_cap: 120.0              # Normalisation divisor for lane max wait (s)
+
+reward:
+  queue_weight: 1.0
+  wait_delta_weight: 0.25
+  wait_scale: 60.0
+  gamma: 0.99
+
+topologies:
+  grid_2x2:
+    rows: 2
+    cols: 2
+    num_agents: 4
+    link_length_m: 200.0
+    lanes_per_direction: 2
+    net_dir: "results/sumo_networks/grid_2x2"
+  grid_4x4:
+    rows: 4
+    cols: 4
+    num_agents: 16
+    link_length_m: 200.0
+    lanes_per_direction: 2
+    net_dir: "results/sumo_networks/grid_4x4"
+
+# In-Distribution Demand Regimes (veh/hour per boundary entry edge)
+demand_regimes:
+  low:
+    base_vph_per_entry: 180.0
+    ew_multiplier: 1.0
+    ns_multiplier: 1.0
+    profile: "uniform"
+  medium:
+    base_vph_per_entry: 340.0
+    ew_multiplier: 1.0
+    ns_multiplier: 1.0
+    profile: "uniform"
+  high:
+    base_vph_per_entry: 520.0
+    ew_multiplier: 1.0
+    ns_multiplier: 1.0
+    profile: "uniform"
+  asymmetric:
+    base_vph_per_entry: 380.0
+    ew_multiplier: 1.45
+    ns_multiplier: 0.65
+    profile: "peak_wave"
+
+# Unseen Out-of-Distribution (OOD) Generalisation Regimes (Zero-Shot)
+ood_regimes:
+  directional_surge:
+    description: "Sudden 2.2x directional rush-hour surge on East-West arterial at t=[30%, 70%]"
+    base_vph_per_entry: 340.0
+    ew_multiplier: 1.0
+    ns_multiplier: 1.0
+    surge_multiplier: 2.2
+    surge_direction: "EW"
+    surge_window: [0.30, 0.70]
+    profile: "directional_surge"
+  shifted_temporal:
+    description: "Bimodal shifted arrival-rate wave with phase-inverted NS/EW peaks"
+    base_vph_per_entry: 380.0
+    ew_multiplier: 1.2
+    ns_multiplier: 1.2
+    profile: "shifted_bimodal"
+  high_density_1_4x:
+    description: "1.4x higher-than-high-training arrival density across all boundaries"
+    base_vph_per_entry: 728.0  # 1.4 * 520
+    ew_multiplier: 1.0
+    ns_multiplier: 1.0
+    profile: "uniform"

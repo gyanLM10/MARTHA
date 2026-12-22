@@ -1,0 +1,29 @@
+# Core Deep Learning & RL
+torch>=2.2.0
+numpy>=1.26.0
+gymnasium>=0.29.1
+pettingzoo>=1.24.3,<1.25.0
+
+# SUMO Traffic Simulation & MARL Environment
+# On macOS (Apple Silicon), install SUMO via Homebrew: `brew tap dlr-ts/sumo && brew install sumo`
+eclipse-sumo>=1.20.0; sys_platform != "darwin"
+libsumo>=1.20.0; sys_platform != "darwin"
+sumo-rl>=1.4.5
+traci>=1.20.0
+sumolib>=1.20.0
+
+# Configuration, Logging & Experiment Tracking
+pyyaml>=6.0.1
+wandb>=0.17.0
+tqdm>=4.66.0
+
+# Scientific Computing, Statistics & Publication Plotting
+scipy>=1.12.0
+pandas>=2.2.0
+matplotlib>=3.8.0
+seaborn>=0.13.2
+
+# Notebooks
+jupyter>=1.0.0
+ipykernel>=6.29.0
+nbformat>=5.10.0
